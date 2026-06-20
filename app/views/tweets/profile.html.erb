@@ -1,0 +1,24 @@
+
+<h2>プロフィール編集</h2>
+
+<%= form_with model: current_user,
+ url: update_profile_tweets_path,
+ method: :patch do |f| %>
+
+ <div>
+   <%= f.label :position, "ポジション" %>
+   <%= f.text_field :position %>
+ </div>
+
+ <div>
+   <%= f.label :status, "最大目標" %>
+   <%= f.text_field :status %>
+ </div>
+
+ <div>
+  <%= f.label :email, "メールアドレス" %>
+  <%= f.email_field :email %>
+ </div>
+  <%= f.submit "更新" %>
+
+<% end %>

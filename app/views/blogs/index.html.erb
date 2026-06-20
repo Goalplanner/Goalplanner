@@ -1,0 +1,80 @@
+<p id="notice"><%= notice %></p>
+
+<div class="calendar-page">
+
+  <div class="calendar-page-header">
+    <div>
+      <h1>目標カレンダー</h1>
+      <p>目標をカレンダーで確認し、計画的に取り組みましょう。</p>
+    </div>
+  </div>
+
+  <div class="calendar-layout">
+
+    <!-- 左側：カレンダー -->
+    <section class="calendar-main-card">
+      <%= month_calendar events: @tweets, attribute: :deadline do |date, tweets| %>
+        <div class="calendar-date-content">
+          <div class="calendar-day-number">
+            <%= date.day %>
+          </div>
+
+          <% tweets.each do |tweet| %>
+            <%= link_to tweet_path(tweet), class: "calendar-goal-chip" do %>
+              <span class="goal-chip-dot"></span>
+              <span><%= tweet.goal %></span>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+
+    <!-- 右側：これまでの目標一覧 -->
+    <aside class="goal-history-card">
+      <div class="goal-history-header">
+        <div class="goal-history-title">
+          <span class="goal-history-icon">📋</span>
+          <h2>これまでの目標</h2>
+        </div>
+        <p>設定した目標を一覧で確認できます。</p>
+      </div>
+
+      <div class="goal-history-list">
+        <% @goal_history.each do |tweet| %>
+          <%= link_to tweet_path(tweet), class: "goal-history-item" do %>
+
+            <div class="goal-history-mark">
+              🎯
+            </div>
+
+            <div class="goal-history-content">
+              <h3><%= tweet.goal %></h3>
+
+              <p>
+                期限：
+                <% if tweet.deadline.present? %>
+                  <%= tweet.deadline.strftime("%Y/%m/%d") %>
+                <% else %>
+                  未設定
+                <% end %>
+              </p>
+
+              <% if tweet.action.present? %>
+                <span class="goal-action-tag">
+                  <%= tweet.action %>
+                </span>
+              <% end %>
+            </div>
+
+            <div class="goal-history-status">
+              確認
+            </div>
+
+          <% end %>
+        <% end %>
+      </div>
+    </aside>
+
+  </div>
+
+</div>

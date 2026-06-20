@@ -1,0 +1,137 @@
+<div class="goal-detail-page">
+
+  <div class="goal-detail-head">
+    <div>
+      <p class="breadcrumb">
+        <%= link_to "目標一覧", tweets_path %>
+        <span>/ 詳細</span>
+      </p>
+      <h1>目標詳細</h1>
+      <p>設定した目標の内容・進行状況・振り返りを確認できます。</p>
+    </div>
+
+    <%= link_to "一覧へ戻る", tweets_path, class: "back-link" %>
+  </div>
+
+  <section class="goal-detail-card">
+    <div class="goal-card-top">
+      <div class="goal-title-area">
+        <div class="goal-detail-icon">🎯</div>
+        <div>
+          <p class="section-label">GOAL</p>
+          <h2><%= @tweet.goal %></h2>
+        </div>
+      </div>
+
+      <% if user_signed_in? && current_user.id == @tweet.user_id %>
+        <div class="goal-actions">
+          <%= link_to "編集する", edit_tweet_path(@tweet), class: "edit-btn" %>
+          <%= button_to "削除する", tweet_path(@tweet), method: :delete, class: "delete-btn", form: { class: "delete-form" } %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="goal-info-grid">
+      <div class="goal-info-item">
+        <span class="info-label">行動内容</span>
+        <p><%= @tweet.action %></p>
+      </div>
+
+      <div class="goal-info-item">
+        <span class="info-label">期限</span>
+        <p><%= @tweet.deadline %></p>
+      </div>
+
+      <div class="goal-info-item">
+        <span class="info-label">作成日</span>
+        <p><%= @tweet.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+      </div>
+
+      <div class="goal-info-item">
+        <span class="info-label">作成者</span>
+        <p><%= @tweet.user.username %></p>
+      </div>
+    </div>
+
+    <div class="goal-detail-section">
+      <p class="section-title">タグ</p>
+
+      <div class="goal-tag-list">
+        <% if @goal_tags.present? %>
+          <% @goal_tags.each do |tag| %>
+            <span class="goal-tag-chip"><%= tag.name %></span>
+          <% end %>
+        <% else %>
+          <span class="empty-text">タグは設定されていません</span>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="goal-detail-section">
+      <p class="section-title">進行状況</p>
+
+      <div class="status-chip-list">
+        <% if @status_tags.present? %>
+          <% @status_tags.each do |tag| %>
+            <span class="status-chip active"><%= tag.name %></span>
+          <% end %>
+        <% else %>
+          <span class="status-chip inactive">未設定</span>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="reflection-card">
+    <div class="reflection-header">
+      <div>
+        <p class="section-label">REFLECTION</p>
+        <h2>振り返り一覧</h2>
+      </div>
+    </div>
+
+    <div class="reflection-list">
+      <% if @comments.present? %>
+        <% @comments.each do |c| %>
+          <div class="reflection-item">
+            <div class="reflection-avatar">
+              <%= c.user.username.first.upcase unless c.user.blank? || c.user.username.blank? %>
+            </div>
+
+            <div class="reflection-content">
+              <div class="reflection-meta">
+                <strong><%= c.user.username unless c.user.blank? %></strong>
+                <span><%= c.created_at.strftime("%Y-%m-%d %H:%M") %></span>
+              </div>
+
+              <p><%= c.content %></p>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="empty-reflection">
+          まだ振り返りは投稿されていません。
+        </div>
+      <% end %>
+    </div>
+
+    <% if user_signed_in? %>
+      <div class="reflection-form-area">
+        <%= form_with(model: [@tweet, @comment], local: true, class: "reflection-form") do |f| %>
+          <%= f.text_area :content, placeholder: "今日の練習で気づいたこと、次に意識することを書きましょう" %>
+
+          <div class="reflection-submit-area">
+            <%= button_tag type: "submit", class: "reflection-submit-btn" do %>
+              振り返りを追加
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+
+  <div class="bottom-back-area">
+    <%= link_to "← マイページへ戻る", mypage_tweets_path, class: "bottom-back-link" %>
+  </div>
+
+</div>

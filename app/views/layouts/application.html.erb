@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Goalplanner</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags if defined?(javascript_importmap_tags) %>
+  </head>
+
+  <body>
+    <% if user_signed_in? %>
+      <div class="app-layout">
+        <aside class="sidebar">
+          <div class="logo">
+            <span class="logo-mark">✓</span>
+            <span>goal planner</span>
+          </div>
+
+          <nav class="side-nav">
+            <%= link_to mypage_tweets_path, class: "side-link #{'active' if current_page?(mypage_tweets_path)}" do %>
+              <span>👤</span>
+              <span>マイページ</span>
+            <% end %>
+
+            <%= link_to new_tweet_path, class: "side-link #{'active' if current_page?(new_tweet_path)}" do %>
+              <span>✏️</span>
+              <span>目標投稿</span>
+            <% end %>
+
+           <%= link_to tweets_path, class: "side-link #{'active' if controller_name == 'tweets' && ['index', 'show', 'edit'].include?(action_name)}" do %>
+              <span>📋</span>
+              <span>目標一覧</span>
+            <% end %>
+
+            <%= link_to blogs_path, class: "side-link #{'active' if controller_name == 'blogs'}" do %>
+              <span>📅</span>
+              <span>カレンダー</span>
+            <% end %>
+            
+            <%= link_to share_tweets_path, class: "side-link #{'active' if current_page?(share_tweets_path)}" do %>
+              <span>🔗</span>
+              <span>目標共有</span>
+            <% end %>
+          </nav>
+
+          <div class="sidebar-bottom">
+            <div class="side-user">
+              <div class="user-circle">
+                <%= current_user.email.first.upcase %>
+              </div>
+              <div>
+                <p><%= current_user.try(:username).presence || "ユーザー" %></p>
+                <small>ログイン中</small>
+              </div>
+            </div>
+
+            <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "logout-btn" %>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <header class="topbar">
+            <div></div>
+            <div class="topbar-user">
+              <span>🔔</span>
+              <span><%= current_user.try(:username).presence || current_user.email %></span>
+            </div>
+          </header>
+
+          <% if notice.present? %>
+            <p class="flash notice"><%= notice %></p>
+          <% end %>
+
+          <% if alert.present? %>
+            <p class="flash alert"><%= alert %></p>
+          <% end %>
+
+          <%= yield %>
+        </main>
+      </div>
+    <% else %>
+      <%= yield %>
+    <% end %>
+  </body>
+</html>

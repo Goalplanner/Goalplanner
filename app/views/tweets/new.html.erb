@@ -1,0 +1,61 @@
+<div class="page-header">
+  <h1>目標を投稿</h1>
+  <p>新しい目標・取り組む行動・期限・タグを設定できます。</p>
+</div>
+
+<div class="card form-card">
+  <%= form_for @tweet do |f| %>
+
+    <div class="form-group">
+      <%= f.label :goal, "目標" %>
+      <%= f.text_area :goal, placeholder: "例：サーブキャッチ70%以上" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :action, "取り組むこと" %>
+      <%= f.text_area :action, placeholder: "例：キャッチ練習で足の動きを意識する" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :deadline, "期限" %>
+      <%= f.date_field :deadline %>
+    </div>
+
+    <div class="form-group">
+      <label>目標タグ</label>
+
+      <div class="edit-tag-list">
+        <%= hidden_field_tag "tweet[tag_ids][]", "" %>
+
+        <% @goal_tags.each do |tag| %>
+          <label class="edit-tag-chip">
+            <%= check_box_tag "tweet[tag_ids][]", tag.id, false %>
+            <span><%= tag.name %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>進行状況</label>
+
+      <div class="edit-status-list">
+        <% @status_tags.each do |tag| %>
+          <label class="edit-status-chip">
+            <%= radio_button_tag "tweet[tag_ids][]", tag.id, tag.name == "未着手", id: "status_tag_#{tag.id}" %>
+            <span><%= tag.name %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "目標を投稿する", class: "primary-btn wide" %>
+    </div>
+
+  <% end %>
+</div>
+
+<div class="bottom-back-area">
+  <%= link_to "← 目標一覧へ戻る", tweets_path, class: "bottom-back-link" %>
+</div>

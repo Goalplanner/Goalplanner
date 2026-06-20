@@ -1,0 +1,76 @@
+<div class="page-header">
+  <h1>目標一覧</h1>
+  <p>自分の目標・過去の目標・振り返りを確認できます。</p>
+</div>
+
+<div class="page-tabs">
+  <%= link_to "すべての目標", tweets_path(mode: "goals"), class: "#{'active' if @mode == 'goals'}" %>
+  <%= link_to "過去の目標", tweets_path(mode: "past"), class: "#{'active' if @mode == 'past'}" %>
+  <%= link_to "振り返り一覧", tweets_path(mode: "reflections"), class: "#{'active' if @mode == 'reflections'}" %>
+</div>
+
+<section class="card">
+  <%= form_with url: tweets_path, method: :get, local: true, class: "search-box" do %>
+    <%= hidden_field_tag :mode, @mode %>
+
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <%= text_field_tag :q, params[:q], placeholder: "自分の投稿を検索（タイトル・内容）", class: "search-input" %>
+    </div>
+
+    <div class="tag-filter">
+      <%= link_to "すべてのタグ", tweets_path(mode: @mode), class: "filter-chip #{'active' if params[:tags].blank?}" %>
+
+      <% tag_options.each do |tag| %>
+        <% checked = Array(params[:tags]).include?(tag) %>
+
+        <label class="filter-chip <%= 'active' if checked %>">
+          <%= check_box_tag "tags[]", tag, checked, onchange: "this.form.submit()" %>
+          <%= tag %>
+        </label>
+      <% end %>
+    </div>
+
+    <%= submit_tag "検索", class: "search-submit" %>
+  <% end %>
+
+  <div class="table-list">
+    <% @tweets.each do |tweet| %>
+      <%= link_to tweet_path(tweet), class: "table-row-card" do %>
+        <div class="goal-icon">🎯</div>
+
+        <div class="table-main">
+          <h3><%= tweet.goal %></h3>
+          <p><%= tweet.action %></p>
+
+          <div class="tag-line">
+            <% tweet_tags(tweet).each do |tag| %>
+              <span class="tag-chip"><%= tag %></span>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="table-side">
+          <p class="deadline">
+            <% if tweet.deadline.present? %>
+              期限 <%= tweet.deadline.strftime("%Y/%m/%d") %>
+            <% else %>
+              期限なし
+            <% end %>
+          </p>
+
+          <span class="status-badge <%= status_class(tweet_status(tweet)) %>">
+            <%= tweet_status(tweet) %>
+          </span>
+        </div>
+      <% end %>
+    <% end %>
+
+    <% if @tweets.blank? %>
+      <div class="empty-card">
+        <p>該当する目標はありません。</p>
+      </div>
+    <% end %>
+  </div>
+</section>
+

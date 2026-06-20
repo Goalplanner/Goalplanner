@@ -1,0 +1,79 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="logo-mark">✓</div>
+      <span>goal planner</span>
+    </div>
+
+    <div class="login-copy">
+      <h1>
+        今日も一歩ずつ、<br>
+        <span>理想の自分</span>へ近づこう。
+      </h1>
+
+      <p>
+        目標設定から振り返りまで、あなたの成長を<br>
+        データと習慣でサポートします。
+      </p>
+    </div>
+
+    <div class="blue-wave wave-1"></div>
+    <div class="blue-wave wave-2"></div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <div class="card-logo">
+        <div class="logo-mark small">✓</div>
+        <span>goal planner</span>
+      </div>
+
+      <h2>ログイン</h2>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "login-form" }) do |f| %>
+        <div class="form-group">
+          <%= f.label :username, "名前" %>
+          <div class="input-box">
+            <span class="input-icon">👤</span>
+            <%= f.text_field :username, placeholder: "名前を入力" %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :email, "メールアドレス" %>
+          <div class="input-box">
+            <span class="input-icon">✉</span>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "you@example.com" %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :password, "パスワード" %>
+          <div class="input-box">
+            <span class="input-icon">🔒</span>
+            <%= f.password_field :password, autocomplete: "current-password", placeholder: "パスワードを入力" %>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <% if devise_mapping.rememberable? %>
+            <label class="remember-area">
+              <%= f.check_box :remember_me %>
+              <span>ログインしたままにする</span>
+            </label>
+          <% end %>
+
+          <%= link_to "パスワードをお忘れですか？", new_password_path(resource_name), class: "password-link" %>
+        </div>
+
+        <%= f.submit "ログイン", class: "login-btn" %>
+      <% end %>
+
+      <div class="signup-area">
+        <span>アカウントをお持ちでない方は</span>
+        <%= link_to "新規登録", new_registration_path(resource_name) %>
+        <span>へ</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,168 @@
+<div class="page-header">
+  <h1>マイページ</h1>
+  <p>あなたの目標と振り返りをここで確認できます。</p>
+</div>
+
+<div class="dashboard-grid">
+  <section class="card">
+    <div class="card-header">
+      <h2>プロフィール</h2>
+       <p>ユーザー名：<%= current_user.username %></p>
+      <%= link_to "編集", profile_tweets_path, class: "text-link" %>
+      <p>
+        <%= link_to "ポジション", profile_tweets_path %>:
+        <%= current_user.position %>
+      </p>
+
+      <p>
+        <%= link_to "最大目標", profile_tweets_path %>:
+        <%= current_user.status %>
+        <p>メールアドレス：<%= current_user.email %></p>
+      </p>
+    </div>
+
+   
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>自分の目標</h2>
+      <%= link_to "すべて見る", tweets_path, class: "text-link" %>
+    </div>
+
+    <div class="goal-list">
+      <% @tweets.each do |tweet| %>
+        <%= link_to tweet_path(tweet), class: "goal-row" do %>
+          <div class="goal-icon">🎯</div>
+
+          <div class="goal-main">
+            <h3><%= tweet.goal %></h3>
+            <p><%= tweet.action %></p>
+
+            <div class="tag-line">
+              <% tweet_tags(tweet).each do |tag| %>
+                <span class="tag-chip"><%= tag %></span>
+              <% end %>
+            </div>
+          </div>
+
+          <span class="status-badge <%= status_class(tweet_status(tweet)) %>">
+            <%= tweet_status(tweet) %>
+          </span>
+        <% end %>
+      <% end %>
+
+      <% if @tweets.blank? %>
+        <div class="empty-card">
+          <p>まだ目標がありません。</p>
+          <%= link_to "目標を投稿する", new_tweet_path, class: "primary-btn" %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="card progress-card">
+  <div class="card-header">
+    <h2>今週の進捗</h2>
+    <%= link_to "詳細を見る", tweets_path, class: "text-link" %>
+  </div>
+
+  <div class="progress-top">
+    <p class="progress-label">今週の達成率</p>
+    <p class="progress-rate"><%= @weekly_progress_rate %>%</p>
+  </div>
+
+  <div class="progress-bar">
+    <div
+      class="progress-fill"
+      style="width: <%= [[@weekly_progress_rate || 0, 100].min, 0].max %>%;">
+    </div>
+  </div>
+
+  <div class="progress-stats">
+    <div class="progress-stat">
+      <div class="stat-icon blue">↗</div>
+      <div>
+        <p class="stat-label">進行中</p>
+        <p class="stat-number"><%= @in_progress_count %>件</p>
+      </div>
+    </div>
+
+    <div class="progress-stat">
+      <div class="stat-icon green">✓</div>
+      <div>
+        <p class="stat-label">達成済み</p>
+        <p class="stat-number"><%= @completed_count %>件</p>
+      </div>
+    </div>
+
+    <div class="progress-stat">
+      <div class="stat-icon orange">📅</div>
+      <div>
+        <p class="stat-label">今日のタスク</p>
+        <p class="stat-number"><%= @today_task_count %>件</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="progress-message">目標達成まであと少しです！</p>
+</section>
+<section class="card schedule-card">
+  <div class="card-header">
+    <h2>今週の予定</h2>
+    <%= link_to "すべて見る", tweets_path, class: "text-link" %>
+  </div>
+
+  <div class="schedule-list">
+    <div class="schedule-row">
+      <div class="date-badge">
+        <strong>6/19</strong>
+        <span>木</span>
+      </div>
+
+      <div class="schedule-icon">💬</div>
+
+      <div class="schedule-main">
+        <h3>サーブキャッチ練習</h3>
+        <p>6/19 19:00</p>
+      </div>
+
+      <span class="schedule-status blue">予定</span>
+    </div>
+
+    <div class="schedule-row">
+      <div class="date-badge">
+        <strong>6/18</strong>
+        <span>水</span>
+      </div>
+
+      <div class="schedule-icon">📋</div>
+
+      <div class="schedule-main">
+        <h3>振り返り入力</h3>
+        <p>今日まで</p>
+      </div>
+
+      <span class="schedule-status orange">締切</span>
+    </div>
+
+    <div class="schedule-row">
+      <div class="date-badge">
+        <strong>6/21</strong>
+        <span>土</span>
+      </div>
+
+      <div class="schedule-icon">👥</div>
+
+      <div class="schedule-main">
+        <h3>チームミーティング</h3>
+        <p>6/21 18:30</p>
+      </div>
+
+      <span class="schedule-status pink">重要</span>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
